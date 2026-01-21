@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>검색 결과</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        
+        /* 결과 카드 스타일 */
+        .result-item {
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        /* 점수 배지 공통 스타일 */
+        .score-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* 점수대별 색상 정의 (어제 정립한 엄격한 기준 시각화) */
+        .high-score { background-color: #d1e7dd; color: #0f5132; } /* 초록 (90+) */
+        .mid-score { background-color: #fff3cd; color: #664d03; }  /* 노랑 (70-89) */
+        .low-score { background-color: #f8d7da; color: #842029; }  /* 빨강 (0-69) */
+
+        .url { color: #007bff; text-decoration: none; word-break: break-all; font-size: 0.9em; }
+        .summary { color: #555; margin-top: 10px; }
+        .back-btn { display: inline-block; margin-top: 20px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 분석 결과</h1>
+        <p><strong>검색어:</strong> {{ query }}</p>
+        <p><strong>설정된 맥락:</strong> {{ context if context else "없음" }}</p>
+    </div>
+    
+    <hr>
+
+    <h2 style="color: #0f5132;">✨ AI 정밀 분석 추천 (Top 2)</h2>
+    {% for item in ai_results %}
+    <div class="result-item" style="border-left: 5px solid #198754;">
+        <span class="score-badge high-score">AI 신뢰도: {{ item.score }}점</span>
+        <h3>{{ item.title }}</h3>
+        <a href="{{ item.url }}" target="_blank" class="url">{{ item.url }}</a>
+        <p class="summary">{{ item.content[:200] }}...</p>
+    </div>
+    {% endfor %}
+
+    <hr style="margin: 40px 0;">
+
+    <h2 style="color: #666;">🔍 일반 검색 결과 (자체 엔진 점수)</h2>
+    {% for item in basic_results %}
+    <div class="result-item" style="opacity: 0.85;">
+        <span class="score-badge 
+            {% if item.score >= 90 %}high-score
+            {% elif item.score >= 70 %}mid-score
+            {% else %}low-score{% endif %}">
+            자체 점수: {{ item.score }}점
+        </span>
+        <h4 style="margin: 5px 0;">{{ item.title }}</h4>
+        <a href="{{ item.url }}" target="_blank" class="url">{{ item.url }}</a>
+    </div>
+    {% endfor %}
+
+    <a href="/" class="back-btn">← 다시 검색하기</a>
+</body>
+</html>

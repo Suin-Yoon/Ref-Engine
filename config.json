@@ -1,0 +1,13 @@
+{
+    "user_context": {
+        "interest_language": "Python",
+        "level": "intermediate",
+        "search_depth": 20
+    },
+    "scoring_weights": {
+        "has_code_snippet": 5,
+        "has_data_table": 15,
+        "is_step_by_step": 20,
+        "is_recent": 10
+    }
+}
